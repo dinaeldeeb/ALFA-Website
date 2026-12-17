@@ -2,630 +2,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ALFA Agency provides independent community support, education guidance, and administrative assistance in Canada.">
-  <title>ALFA | Leadership, Support & Solutions</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALFA | Community & Administrative Support</title>
+<meta name="description" content="ALFA Agency offers bilingual administrative, educational and community support in Ontario.">
 
-  <style>
-    :root {
-      --navy: #0b1f3b;
-      --blue: #123b72;
-      --gold: #d8b55b;
-      --cream: #faf7ef;
-      --text: #23344d;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: var(--white);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    .navbar {
-      background: var(--navy);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      color: var(--gold);
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 3px;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .nav-links a {
-      color: white;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .hero {
-      background: linear-gradient(145deg, #071528, #123b72);
-      color: white;
-      text-align: center;
-      padding: 65px 20px 90px;
-    }
-
-    .hero-logo {
-      width: min(310px, 85%);
-      height: auto;
-      background: white;
-      padding: 12px;
-      border-radius: 22px;
-      box-shadow: 0 12px 35px #0005;
-    }
-
-    .hero h1 {
-      font-family: Georgia, serif;
-      color: var(--gold);
-      font-size: clamp(45px, 9vw, 78px);
-      letter-spacing: 9px;
-      margin: 25px 0 0;
-    }
-
-    .hero .company-name {
-      font-size: 16px;
-      letter-spacing: 1px;
-      margin: 5px auto 20px;
-    }
-
-    .hero h2 {
-      font-size: clamp(27px, 5vw, 46px);
-      max-width: 850px;
-      margin: 25px auto 15px;
-      line-height: 1.25;
-    }
-
-    .hero p {
-      max-width: 700px;
-      margin: 15px auto 30px;
-      color: #e5e9f1;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      border-radius: 40px;
-      padding: 13px 28px;
-      font-weight: bold;
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      background: #edcc77;
-    }
-
-    .section {
-      padding: 75px 0;
-    }
-
-    .light {
-      background: var(--cream);
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(29px, 5vw, 39px);
-      color: var(--navy);
-      margin: 0 0 10px;
-    }
-
-    .gold-line {
-      height: 4px;
-      width: 75px;
-      background: var(--gold);
-      margin: 15px auto;
-      border-radius: 5px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #e4e7ed;
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 8px 24px #0b1f3b0b;
-      transition: transform 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card .symbol {
-      font-size: 34px;
-    }
-
-    .card h3 {
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      margin: 0;
-    }
-
-    .about-content {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .feature-list {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .feature {
-      border: 1px solid var(--gold);
-      padding: 9px 17px;
-      border-radius: 25px;
-      color: var(--navy);
-    }
-
-    .portfolio {
-      background: var(--navy);
-      color: white;
-    }
-
-    .portfolio .section-heading h2 {
-      color: var(--gold);
-    }
-
-    .portfolio .card {
-      color: var(--text);
-    }
-
-    .project-link {
-      display: inline-block;
-      margin-top: 18px;
-      color: var(--blue);
-      font-weight: bold;
-      text-decoration: underline;
-    }
-
-    .contact-box {
-      max-width: 750px;
-      margin: auto;
-      text-align: center;
-      background: var(--cream);
-      padding: 35px 25px;
-      border-radius: 18px;
-      border: 1px solid #eee1bf;
-    }
-
-    .contact-box h3 {
-      color: var(--navy);
-      font-size: 26px;
-    }
-
-    .notice {
-      font-size: 13px;
-      color: #536176;
-      margin-top: 20px;
-    }
-
-    footer {
-      background: #071426;
-      color: #e5e9f1;
-      text-align: center;
-      padding: 45px 20px;
-    }
-
-    footer h2 {
-      color: var(--gold);
-      font-size: 32px;
-      letter-spacing: 5px;
-    }
-
-    footer a {
-      color: var(--gold);
-      text-decoration: underline;
-    }
-
-    @media (max-width: 760px) {
-      .nav-inner {
-        flex-direction: column;
-      }
-
-      .nav-links {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .nav-links a {
-        font-size: 12px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 45px 15px 65px;
-      }
-
-      .section {
-        padding: 55px 0;
-      }
-
-      .card {
-        padding: 23px;
-      }
-    }
-  </style>
+<style>
+:root {
+  --navy:#081d38;
+  --blue:#123961;
+  --gold:#d9b453;
+  --light:#f8f6ef;
+  --ink:#26364b;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:120px}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  line-height:1.65;
+}
+a {text-decoration:none;color:inherit}
+.wrap {max-width:1100px;width:90%;margin:auto}
+.top {
+  position:sticky;
+  top:0;
+  background:var(--navy);
+  border-bottom:3px solid var(--gold);
+  z-index:10;
+}
+.nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  padding:12px 0;
+}
+.wordmark {
+  font:bold 30px Georgia,serif;
+  letter-spacing:3px;
+  color:var(--gold);
+}
+.links {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.links a {color:white;font-size:14px}
+.links a:hover {color:var(--gold)}
+.lang {
+  border:0;
+  border-radius:25px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:bold;
+  padding:10px 17px;
+  cursor:pointer;
+}
+.hero {
+  background:linear-gradient(140deg,#06162b,#163f70);
+  color:white;
+  text-align:center;
+  padding:60px 18px 75px;
+}
+.hero img {
+  width:min(290px,85%);
+  height:auto;
+  border-radius:20px;
+  background:white;
+  padding:10px;
+  box-shadow:0 10px 30px #0003;
+}
+.hero h1 {
+  font:700 clamp(45px,10vw,74px) Georgia,serif;
+  letter-spacing:8px;
+  color:var(--gold);
+  margin:20px 0 0;
+}
+.hero h2 {
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.2;
+  margin:24px auto;
+}
+.hero p {max-width:760px;margin:15px auto 28px}
+.smallcaps {letter-spacing:2px;font-size:13px}
+.button {
+  display:inline-block;
+  border:0;
+  border-radius:30px;
+  background:var(--gold);
+  padding:12px 25px;
+  font-weight:bold;
+  color:var(--navy);
+}
+section {padding:65px 0}
+.muted {background:var(--light)}
+.section-title {
+  text-align:center;
+  font-size:clamp(29px,5vw,39px);
+  color:var(--navy);
+  margin:0 0 12px;
+}
+.intro {
+  text-align:center;
+  max-width:790px;
+  margin:0 auto 34px;
+}
+.rule {
+  height:4px;
+  width:68px;
+  margin:13px auto 25px;
+  background:var(--gold);
+  border-radius:3px;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.card {
+  border:1px solid #e1e3e7;
+  border-radius:15px;
+  background:white;
+  padding:25px;
+  box-shadow:0 7px 20px #0000000a;
+}
+.card h3 {color:var(--blue);margin:0 0 10px}
+.card ul {padding-inline-start:22px;margin:10px 0}
+.card li {margin-bottom:7px}
+.about {max-width:850px;margin:auto;text-align:center}
+.tag {
+  display:inline-block;
+  border:1px solid var(--gold);
+  padding:8px 18px;
+  border-radius:25px;
+  margin:7px;
+}
+.portfolio {background:var(--navy);color:white}
+.portfolio .section-title {color:var(--gold)}
+.portfolio .card {color:var(--ink)}
+.portfolio a.project {
+  color:#18528a;
+  text-decoration:underline;
+  font-weight:bold;
+}
+.contact-box {
+  background:var(--light);
+  padding:35px;
+  border-radius:18px;
+  text-align:center;
+  max-width:800px;
+  margin:auto;
+}
+.contact-actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0;
+}
+.contact-actions a {
+  background:var(--navy);
+  color:white;
+  border-radius:30px;
+  padding:11px 20px;
+  overflow-wrap:anywhere;
+}
+.fineprint {
+  font-size:13px;
+  max-width:900px;
+  margin:26px auto 0;
+  text-align:center;
+  color:#596777;
+}
+footer {
+  background:#061529;
+  color:white;
+  text-align:center;
+  padding:36px 18px;
+}
+footer strong {color:var(--gold);font-size:30px}
+.arabic {direction:rtl;text-align:right}
+.arabic .nav {direction:rtl}
+.arabic .cards {direction:rtl}
+.arabic .hero,
+.arabic .intro,
+.arabic .about,
+.arabic .contact-box,
+.arabic footer {text-align:center}
+@media(max-width:700px) {
+  .nav {justify-content:center}
+  .links {gap:12px}
+  .cards {grid-template-columns:1fr}
+  section {padding:48px 0}
+  .hero {padding:45px 14px 55px}
+  .card {padding:22px}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#home">ALFA</a>
+<nav class="top">
+ <div class="wrap nav">
+  <a class="wordmark" href="#home">ALFA</a>
+  <div class="links">
+   <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+   <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+   <a href="#about" data-en="About" data-ar="من نحن">About</a>
+   <a href="#portfolio" data-en="Portfolio" data-ar="أعمالي">Portfolio</a>
+   <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
+   <button class="lang" id="languageButton" type="button">العربية</button>
+  </div>
+ </div>
+</nav>
 
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+<header class="hero" id="home">
+ <img src="images/alfa-logo.jpg.png" alt="ALFA Agency logo">
+ <h1>ALFA</h1>
+ <div class="smallcaps">ALPHA LEADERSHIP FRAMEWORK AGENCY INC.</div>
 
-  <!-- HOME -->
-  <header class="hero" id="home">
-    <img
-      src="images/alfa-logo.jpg.png"
-      alt="ALFA Agency wolf and shield logo"
-      class="hero-logo"
-    >
+ <h2 data-en="Practical Guidance. Personal Support."
+     data-ar="دعم مهني يساعدك على إنجاز معاملاتك">
+     Practical Guidance. Personal Support.
+ </h2>
 
-    <h1>ALFA</h1>
+ <p data-en="Independent, fee-based administrative, educational and community support for individuals and families in Ontario. Services available in Arabic and English."
+    data-ar="خدمات إدارية وتعليمية ومجتمعية مستقلة ومدفوعة للأفراد والأسر في أونتاريو، باللغتين العربية والإنجليزية.">
+    Independent, fee-based administrative, educational and community support for individuals and families in Ontario. Services available in Arabic and English.
+ </p>
 
-    <p class="company-name">
-      ALPHA LEADERSHIP FRAMEWORK AGENCY INC.
+ <a class="button" href="#services"
+    data-en="Explore Services" data-ar="تصفّح الخدمات">
+    Explore Services
+ </a>
+</header>
+
+<main>
+
+<section class="muted" id="services">
+ <div class="wrap">
+  <h2 class="section-title" data-en="Our Services" data-ar="خدماتنا">Our Services</h2>
+  <div class="rule"></div>
+
+  <p class="intro"
+     data-en="We help clients understand procedures, prepare documents and organize applications. Each case is reviewed individually."
+     data-ar="نساعد العملاء على فهم الإجراءات وتجهيز المستندات وتنظيم الطلبات. وتتم مراجعة كل حالة بشكل منفصل.">
+     We help clients understand procedures, prepare documents and organize applications. Each case is reviewed individually.
+  </p>
+
+  <div class="cards">
+
+   <article class="card">
+    <h3 data-en="🎓 Education & Student Support" data-ar="🎓 التعليم والدعم الدراسي">🎓 Education & Student Support</h3>
+    <ul>
+     <li data-en="College admissions, program changes and withdrawals" data-ar="التقديم للكليات وتغيير البرامج والانسحاب">College admissions, program changes and withdrawals</li>
+     <li data-en="OSAP, scholarships and student funding paperwork" data-ar="تجهيز مستندات OSAP والمنح والتمويل الدراسي">OSAP, scholarships and student funding paperwork</li>
+     <li data-en="Better Jobs Ontario and bridge-training information" data-ar="معلومات ومساعدة إدارية لبرامج Better Jobs Ontario والتدريب التأهيلي">Better Jobs Ontario and bridge-training information</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="🏛️ Government Benefits & Housing" data-ar="🏛️ المساعدات الحكومية والسكن">🏛️ Government Benefits & Housing</h3>
+    <ul>
+     <li data-en="Ontario Works, ODSP and EI application assistance" data-ar="المساعدة الإدارية في طلبات Ontario Works وODSP وEI">Ontario Works, ODSP and EI application assistance</li>
+     <li data-en="Housing applications and document updates" data-ar="طلبات السكن وتحديث المستندات">Housing applications and document updates</li>
+     <li data-en="Benefits-related forms and official letters" data-ar="تجهيز نماذج وخطابات طلبات المساعدات">Benefits-related forms and official letters</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="👨‍👩‍👧 Family & Community" data-ar="👨‍👩‍👧 خدمات الأسرة والمجتمع">👨‍👩‍👧 Family & Community</h3>
+    <ul>
+     <li data-en="Child Benefit and child-care subsidy applications" data-ar="طلبات إعانة الأطفال ودعم الحضانة">Child Benefit and child-care subsidy applications</li>
+     <li data-en="School and community registration assistance" data-ar="المساعدة في التسجيل بالمدارس والأنشطة المجتمعية">School and community registration assistance</li>
+     <li data-en="Referrals to food banks, shelters and community resources" data-ar="التوجيه لبنوك الطعام والملاجئ والموارد المجتمعية">Referrals to food banks, shelters and community resources</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="❤️ Healthcare & Coverage" data-ar="❤️ الرعاية الصحية والتغطية">❤️ Healthcare & Coverage</h3>
+    <ul>
+     <li data-en="OHIP applications and renewals" data-ar="طلبات وتجديد بطاقة OHIP">OHIP applications and renewals</li>
+     <li data-en="Healthy Smiles Ontario and dental benefits paperwork" data-ar="نماذج Healthy Smiles Ontario ومزايا علاج الأسنان">Healthy Smiles Ontario and dental benefits paperwork</li>
+     <li data-en="Health program forms and family doctor registration resources" data-ar="نماذج البرامج الصحية ومصادر التسجيل للبحث عن طبيب أسرة">Health program forms and family doctor registration resources</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="⚖️ Legal-Related Document Support" data-ar="⚖️ الدعم الإداري للمستندات القانونية">⚖️ Legal-Related Document Support</h3>
+    <ul>
+     <li data-en="Organizing family court and separation-related paperwork" data-ar="تنظيم مستندات محكمة الأسرة والانفصال">Organizing family court and separation-related paperwork</li>
+     <li data-en="Administrative assistance with Legal Aid intake forms" data-ar="مساعدة إدارية في نماذج طلب Legal Aid">Administrative assistance with Legal Aid intake forms</li>
+     <li data-en="Referrals to licensed legal professionals" data-ar="الإحالة إلى جهات قانونية مرخصة">Referrals to licensed legal professionals</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="🛂 Passports & Citizenship Documents" data-ar="🛂 مستندات الجوازات والجنسية">🛂 Passports & Citizenship Documents</h3>
+    <ul>
+     <li data-en="Organizing Canadian passport application and renewal documents" data-ar="تنظيم مستندات استخراج وتجديد جواز السفر الكندي">Organizing Canadian passport application and renewal documents</li>
+     <li data-en="Finding official forms and document checklists" data-ar="المساعدة في العثور على النماذج وقوائم المستندات الرسمية">Finding official forms and document checklists</li>
+     <li data-en="General administrative document preparation" data-ar="المساعدة الإدارية في تجهيز المستندات">General administrative document preparation</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="💼 Work & Business Services" data-ar="💼 خدمات العمل والأعمال">💼 Work & Business Services</h3>
+    <ul>
+     <li data-en="Business registration information, BN, HST and WSIB forms" data-ar="معلومات تسجيل الأعمال ونماذج BN وHST وWSIB">Business registration information, BN, HST and WSIB forms</li>
+     <li data-en="Resume, cover letter and professional email preparation" data-ar="كتابة السيرة الذاتية وخطابات التقديم والإيميلات المهنية">Resume, cover letter and professional email preparation</li>
+     <li data-en="Basic branding and professional document layouts" data-ar="تصميمات بسيطة للهوية البصرية وتنسيق المستندات المهنية">Basic branding and professional document layouts</li>
+    </ul>
+   </article>
+
+   <article class="card">
+    <h3 data-en="📄 Translation & Documentation" data-ar="📄 الترجمة وخدمات المستندات">📄 Translation & Documentation</h3>
+    <ul>
+     <li data-en="General Arabic-English translation assistance (non-certified)" data-ar="مساعدة في الترجمة العربية والإنجليزية غير المعتمدة">General Arabic-English translation assistance (non-certified)</li>
+     <li data-en="Word, PDF and Excel formatting" data-ar="تنسيق ملفات Word وPDF وExcel">Word, PDF and Excel formatting</li>
+     <li data-en="Form completion and uploading documents through official portals" data-ar="تعبئة النماذج والمساعدة في رفع الملفات عبر المنصات الرسمية">Form completion and uploading documents through official portals</li>
+    </ul>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap">
+  <h2 class="section-title" data-en="About ALFA" data-ar="عن ALFA">About ALFA</h2>
+  <div class="rule"></div>
+
+  <div class="about">
+   <h3 data-en="Founded by Dina Eldeeb" data-ar="تأسست على يد دينا الديب">Founded by Dina Eldeeb</h3>
+
+   <p data-en="Dina Eldeeb, Founder & Director, brings community service training and practical experience supporting clients through educational, government and community processes in Ontario."
+      data-ar="دينا الديب، مؤسسة ومديرة ALFA، لديها دراسة وخبرة عملية في الخدمات المجتمعية ومساعدة العملاء في الإجراءات التعليمية والحكومية والمجتمعية في أونتاريو.">
+      Dina Eldeeb, Founder & Director, brings community service training and practical experience supporting clients through educational, government and community processes in Ontario.
+   </p>
+
+   <p data-en="Our approach emphasizes professionalism, confidentiality, cultural sensitivity and personalized assistance."
+      data-ar="يعتمد أسلوب عملنا على المهنية والخصوصية واحترام الثقافات وتقديم المساعدة المناسبة لكل عميل.">
+      Our approach emphasizes professionalism, confidentiality, cultural sensitivity and personalized assistance.
+   </p>
+
+   <span class="tag" data-en="Arabic & English" data-ar="العربية والإنجليزية">Arabic & English</span>
+   <span class="tag" data-en="Ontario, Canada" data-ar="أونتاريو، كندا">Ontario, Canada</span>
+  </div>
+ </div>
+</section>
+
+<section class="muted" id="how">
+ <div class="wrap">
+  <h2 class="section-title" data-en="How to Request Assistance" data-ar="طريقة طلب الخدمة">How to Request Assistance</h2>
+  <div class="rule"></div>
+
+  <p class="intro"
+     data-en="Contact ALFA with the type of service you require. We will discuss availability, service scope, fees and the next steps before proceeding. Please do not send sensitive documents in your first message."
+     data-ar="تواصل معنا واذكر نوع الخدمة المطلوبة. سنوضح مدى توفر الخدمة ونطاقها ورسومها والخطوات التالية قبل البدء. يرجى عدم إرسال المستندات الحساسة في الرسالة الأولى.">
+     Contact ALFA with the type of service you require. We will discuss availability, service scope, fees and the next steps before proceeding. Please do not send sensitive documents in your first message.
+  </p>
+
+  <div style="text-align:center">
+   <a class="button" href="#contact"
+      data-en="Request Assistance" data-ar="اطلب المساعدة">
+      Request Assistance
+   </a>
+  </div>
+ </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+ <div class="wrap">
+  <h2 class="section-title" data-en="Developer Portfolio" data-ar="معرض الأعمال البرمجية">Developer Portfolio</h2>
+  <div class="rule"></div>
+
+  <p class="intro"
+     data-en="Educational HTML, CSS and Bootstrap projects developed by Dina Eldeeb."
+     data-ar="نماذج من المشروعات التعليمية التي طورتها دينا الديب باستخدام HTML وCSS وBootstrap.">
+     Educational HTML, CSS and Bootstrap projects developed by Dina Eldeeb.
+  </p>
+
+  <div class="cards">
+   <article class="card">
+    <h3>Simple Recipes</h3>
+    <a class="project" href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Simple-Recipes" target="_blank" rel="noopener noreferrer" data-en="View Project" data-ar="عرض المشروع">View Project</a>
+   </article>
+
+   <article class="card">
+    <h3>Academy Cinemas</h3>
+    <a class="project" href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Academy-Cinemas" target="_blank" rel="noopener noreferrer" data-en="View Project" data-ar="عرض المشروع">View Project</a>
+   </article>
+
+   <article class="card">
+    <h3>Creating CSS Effects</h3>
+    <a class="project" href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Creating-CSS-Effects" target="_blank" rel="noopener noreferrer" data-en="View Project" data-ar="عرض المشروع">View Project</a>
+   </article>
+
+   <article class="card">
+    <h3>ALFA Website</h3>
+    <p data-en="A bilingual website developed with HTML, CSS and JavaScript as a student portfolio project."
+       data-ar="موقع ثنائي اللغة باستخدام HTML وCSS وJavaScript ضمن مشروع تعليمي.">
+       A bilingual website developed with HTML, CSS and JavaScript as a student portfolio project.
     </p>
+   </article>
+  </div>
+ </div>
+</section>
 
-    <h2>Empowering Your Next Step</h2>
+<section id="contact">
+ <div class="wrap">
+  <h2 class="section-title" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</h2>
+  <div class="rule"></div>
 
-    <p>
-      Independent community support, education guidance,
-      and administrative assistance designed to help
-      individuals and families move forward with confidence.
-    </p>
+  <div class="contact-box">
+   <h3>ALFA Agency</h3>
 
-    <a class="btn" href="#services">
-      Explore Our Services
-    </a>
-  </header>
+   <p data-en="For service information, pricing or appointments, contact us in Arabic or English."
+      data-ar="للاستفسار عن الخدمات والأسعار أو حجز المواعيد، تواصل معنا بالعربية أو الإنجليزية.">
+      For service information, pricing or appointments, contact us in Arabic or English.
+   </p>
 
-  <!-- SERVICES -->
-  <section id="services" class="section light">
-    <div class="container">
+   <div class="contact-actions">
+    <a href="mailto:apply@alfas.ca">✉ apply@alfas.ca</a>
+    <a href="https://wa.me/15197222702" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a href="tel:+15197222702">☎ 519-722-2702</a>
+   </div>
 
-      <div class="section-heading">
-        <h2>Our Services</h2>
-        <div class="gold-line"></div>
-        <p>Professional guidance with a personal approach.</p>
-      </div>
+   <p data-en="Please do not send passwords, SIN numbers or confidential documents through an initial public message."
+      data-ar="يرجى عدم إرسال كلمات المرور أو أرقام التأمين الاجتماعي أو المستندات السرية في الرسائل الأولى.">
+      Please do not send passwords, SIN numbers or confidential documents through an initial public message.
+   </p>
+  </div>
 
-      <div class="grid">
+  <p class="fineprint"
+     data-en="ALFA is an independent, fee-based administrative support provider and is not a government agency or law firm. We do not provide legal or immigration advice or representation. Application outcomes and eligibility are determined by the responsible authorities."
+     data-ar="ALFA جهة مستقلة تقدم خدمات دعم إداري مدفوعة، وليست جهة حكومية أو مكتب محاماة. لا نقدم استشارات أو تمثيلًا قانونيًا في شؤون القانون أو الهجرة. وتحدد الجهات المختصة شروط الأهلية ونتائج الطلبات.">
+     ALFA is an independent, fee-based administrative support provider and is not a government agency or law firm. We do not provide legal or immigration advice or representation. Application outcomes and eligibility are determined by the responsible authorities.
+  </p>
+ </div>
+</section>
 
-        <article class="card">
-          <div class="symbol">🎓</div>
-          <h3>Education Guidance</h3>
-          <p>
-            Assistance with college admission processes,
-            OSAP-related applications, and navigating
-            student funding information.
-          </p>
-        </article>
+</main>
 
-        <article class="card">
-          <div class="symbol">📋</div>
-          <h3>Administrative Assistance</h3>
-          <p>
-            Support with completing forms, organizing
-            documents, preparing letters, and understanding
-            administrative procedures.
-          </p>
-        </article>
+<footer>
+ <strong>ALFA</strong>
+ <p>Alpha Leadership Framework Agency Inc.</p>
+ <p data-en="Trust the Shield & Follow the Alpha"
+    data-ar="ثقي بالدرع واتبعي ألفا">
+    Trust the Shield & Follow the Alpha
+ </p>
+ <p>© 2026 ALFA | Designed by Dina Eldeeb</p>
+</footer>
 
-        <article class="card">
-          <div class="symbol">🤝</div>
-          <h3>Community Support</h3>
-          <p>
-            Helping individuals and families navigate
-            available community resources and
-            social support programs.
-          </p>
-        </article>
+<script>
+const button = document.getElementById("languageButton");
+let arabic = false;
 
-        <article class="card">
-          <div class="symbol">🏠</div>
-          <h3>Housing Information</h3>
-          <p>
-            General guidance with housing-related
-            applications, documentation, and information
-            about community housing resources.
-          </p>
-        </article>
+button.addEventListener("click", function() {
+  arabic = !arabic;
 
-        <article class="card">
-          <div class="symbol">💼</div>
-          <h3>Benefits Navigation</h3>
-          <p>
-            Administrative guidance related to Canadian
-            benefit programs, including EI and ODSP
-            application processes.
-          </p>
-        </article>
+  document.documentElement.lang = arabic ? "ar" : "en";
+  document.body.classList.toggle("arabic", arabic);
 
-        <article class="card">
-          <div class="symbol">🌐</div>
-          <h3>Language & Documentation</h3>
-          <p>
-            General document preparation, translation
-            assistance, and support with understanding
-            written communications.
-          </p>
-        </article>
+  button.textContent = arabic ? "English" : "العربية";
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT ALFA -->
-  <section id="about" class="section">
-    <div class="container">
-
-      <div class="section-heading">
-        <h2>About ALFA</h2>
-        <div class="gold-line"></div>
-      </div>
-
-      <div class="about-content">
-        <p>
-          ALFA stands for Alpha Leadership Framework Agency.
-          We believe that access to clear information,
-          compassionate support, and practical guidance
-          can make a meaningful difference in people's lives.
-        </p>
-
-        <p>
-          Based in Ontario, Canada, ALFA provides independent
-          administrative and community support services
-          to individuals seeking guidance through
-          important educational and life decisions.
-        </p>
-
-        <p>
-          Our approach is built around professionalism,
-          respect, confidentiality, and personalized support.
-        </p>
-
-        <div class="feature-list">
-          <span class="feature">Leadership</span>
-          <span class="feature">Integrity</span>
-          <span class="feature">Community</span>
-          <span class="feature">Support</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DEVELOPER PORTFOLIO -->
-  <section id="portfolio" class="section portfolio">
-    <div class="container">
-
-      <div class="section-heading">
-        <h2>Developer Portfolio</h2>
-        <div class="gold-line"></div>
-        <p>
-          Website designed and developed by Dina Eldeeb.
-        </p>
-        <p>
-          Software & Web Development Student
-          at Academy of Learning Career College.
-        </p>
-      </div>
-
-      <div class="grid">
-
-        <article class="card">
-          <div class="symbol">🍳</div>
-          <h3>Simple Recipes</h3>
-          <p>
-            A responsive recipe website created using
-            HTML and CSS with recipe content,
-            navigation, and a contact section.
-          </p>
-          <a class="project-link"
-             href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Simple-Recipes"
-             target="_blank"
-             rel="noopener noreferrer">
-            View Project
-          </a>
-        </article>
-
-        <article class="card">
-          <div class="symbol">🎬</div>
-          <h3>Academy Cinemas</h3>
-          <p>
-            A movie-themed website developed using
-            HTML, CSS, and Bootstrap, featuring
-            responsive sections and navigation.
-          </p>
-          <a class="project-link"
-             href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Academy-Cinemas"
-             target="_blank"
-             rel="noopener noreferrer">
-            View Project
-          </a>
-        </article>
-
-        <article class="card">
-          <div class="symbol">🎨</div>
-          <h3>Creating CSS Effects</h3>
-          <p>
-            An interactive image gallery demonstrating
-            CSS transformations, hover effects,
-            animations, and image styling.
-          </p>
-          <a class="project-link"
-             href="https://github.com/dinaeldeeb/HTML-AND-CSS-PROJECTS/tree/main/Creating-CSS-Effects"
-             target="_blank"
-             rel="noopener noreferrer">
-            View Project
-          </a>
-        </article>
-
-      </div>
-
-      <div style="text-align:center;margin-top:35px;">
-        <a class="btn"
-           href="https://github.com/dinaeldeeb"
-           target="_blank"
-           rel="noopener noreferrer">
-          Visit My GitHub
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <div class="container">
-
-      <div class="section-heading">
-        <h2>Contact ALFA</h2>
-        <div class="gold-line"></div>
-        <p>Let's take the next step together.</p>
-      </div>
-
-      <div class="contact-box">
-        <h3>How Can We Help?</h3>
-
-        <p>
-          Interested in learning more about our services?
-          Contact ALFA to discuss your administrative
-          or community support needs.
-        </p>
-
-        <p>
-          Serving individuals and families
-          in Ontario, Canada.
-        </p>
-
-        <p class="notice">
-          Contact information and appointment booking
-          will be added soon.
-        </p>
-
-        <p class="notice">
-          Please do not share sensitive personal documents
-          or identification information through public
-          website links.
-        </p>
-      </div>
-
-      <p class="notice" style="text-align:center;">
-        ALFA is an independent service provider and is not
-        affiliated with the Government of Canada, OSAP,
-        Service Canada, or any government agency.
-        Services do not guarantee application approval,
-        funding, or eligibility decisions.
-      </p>
-
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <h2>ALFA</h2>
-
-    <p>Alpha Leadership Framework Agency Inc.</p>
-
-    <p>
-      Experts Supporting Government Services
-      & Community Consultations
-    </p>
-
-    <p>Trust the Shield & Follow the Alpha</p>
-
-    <p>
-      Website created by Dina Eldeeb
-    </p>
-
-    <p>
-      <a href="#home">Back to Top</a>
-    </p>
-
-    <p>
-      &copy; 2026 ALFA.
-      All Rights Reserved.
-    </p>
-  </footer>
+  document.querySelectorAll("[data-en][data-ar]").forEach(function(element) {
+    element.textContent = element.getAttribute(
+      arabic ? "data-ar" : "data-en"
+    );
+  });
+});
+</script>
 
 </body>
 </html>
